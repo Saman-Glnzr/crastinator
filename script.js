@@ -2,14 +2,31 @@ const screen1 = document.getElementById("screen1");
 const screen2 = document.getElementById("screen2");
 const screen3 = document.getElementById("screen3");
 
-const startBtn = document.getElementById("startBtn");
-const durationInput = document.getElementById("durationInput");
 const timerEl = document.getElementById("timer");
+const durationInput = document.getElementById("duration");
+const programList = document.getElementById("programList");
 
 let interval;
+let iconMode = false;
 
-// START
-startBtn.addEventListener("click", () => {
+/* TOGGLE PROGRAM */
+function toggleProgram(el) {
+  el.classList.toggle("active");
+}
+
+/* TOGGLE MODE */
+function toggleMode() {
+  iconMode = !iconMode;
+
+  if (iconMode) {
+    programList.classList.add("icon-mode");
+  } else {
+    programList.classList.remove("icon-mode");
+  }
+}
+
+/* START SESSION */
+function startSession() {
   const duration = durationInput.value;
 
   if (!duration) {
@@ -34,28 +51,15 @@ startBtn.addEventListener("click", () => {
       show(screen3);
     }
   }, 1000);
-});
-
-// MODE SWITCH
-function setMode(mode) {
-  const list = document.getElementById("programList");
-
-  if (mode === "icons") {
-    list.classList.add("icons-mode");
-  } else {
-    list.classList.remove("icons-mode");
-  }
 }
 
-// RESET
+/* RESET */
 function reset() {
   show(screen1);
 }
 
-// SWITCH SCREEN
+/* SCREEN SWITCH */
 function show(screen) {
-  [screen1, screen2, screen3].forEach((s) => {
-    s.classList.remove("active");
-  });
+  [screen1, screen2, screen3].forEach((s) => s.classList.remove("active"));
   screen.classList.add("active");
 }

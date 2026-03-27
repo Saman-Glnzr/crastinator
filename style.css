@@ -5,7 +5,6 @@ body {
   color: white;
 }
 
-/* Screens */
 .screen {
   display: none;
 }
@@ -14,7 +13,6 @@ body {
   display: block;
 }
 
-/* Panel */
 .panel {
   width: 420px;
   margin: 80px auto;
@@ -26,7 +24,6 @@ body {
   gap: 16px;
 }
 
-/* Inputs */
 input {
   padding: 10px;
   border-radius: 6px;
@@ -35,7 +32,6 @@ input {
   color: white;
 }
 
-/* Buttons */
 button {
   padding: 12px;
   border-radius: 8px;
@@ -49,41 +45,51 @@ button:hover {
   background: #333;
 }
 
-/* Mode buttons */
-.mode-switch {
-  display: flex;
-  gap: 10px;
+/* SECTION TITLE */
+.section-title {
+  font-weight: bold;
+  margin-top: 10px;
 }
 
-/* PROGRAM LIST */
+/* PROGRAM GRID */
 .programs {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
 
-/* TEXT MODE */
+/* PROGRAM CARD */
 .program-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
   background: #111;
-  border-radius: 8px;
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.program-item:hover {
+  background: #1f1f1f;
+}
+
+.program-item.active {
+  background: #2ecc71;
+  color: black;
+  border: none;
 }
 
 /* ICON MODE */
-.programs.icons-mode {
-  flex-direction: row;
-  flex-wrap: wrap;
+.programs.icon-mode .program-item span {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
-.programs.icons-mode .program-item {
-  width: 100px;
-  height: 100px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
+/* FILE UPLOAD */
+.upload-section {
+  border-top: 1px solid #333;
+  padding-top: 10px;
 }
 
 /* SESSION */

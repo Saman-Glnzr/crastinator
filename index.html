@@ -6,48 +6,47 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- SCREEN 1 -->
     <section id="screen1" class="screen active">
       <div class="panel">
-        <input id="taskInput" type="text" placeholder="Skapa ny uppgift..." />
-        <input id="startTimeInput" type="datetime-local" />
-        <input id="durationInput" type="number" value="30" />
+        <input type="text" placeholder="Skapa ny uppgift..." id="taskInput" />
+        <input type="datetime-local" id="startTime" />
+        <input type="number" id="duration" value="30" placeholder="Minuter" />
 
-        <div class="mode-switch">
-          <button onclick="setMode('text')">Text</button>
-          <button onclick="setMode('icons')">Ikoner</button>
-        </div>
+        <!-- TITLE -->
+        <p class="section-title">Program att blockera</p>
 
-        <!-- PROGRAMS -->
-        <div id="programList" class="programs">
-          <div class="program-item">
+        <!-- TOGGLE BUTTON -->
+        <button onclick="toggleMode()">Byt visning (Text / Ikoner)</button>
+
+        <!-- PROGRAM LIST -->
+        <div class="programs text-mode" id="programList">
+          <div class="program-item" onclick="toggleProgram(this)">
             <span>Steam</span>
-            <input type="checkbox" />
           </div>
 
-          <div class="program-item">
+          <div class="program-item" onclick="toggleProgram(this)">
             <span>YouTube</span>
-            <input type="checkbox" />
           </div>
 
-          <div class="program-item">
+          <div class="program-item" onclick="toggleProgram(this)">
             <span>Discord</span>
-            <input type="checkbox" />
           </div>
 
-          <div class="program-item">
+          <div class="program-item" onclick="toggleProgram(this)">
             <span>Spotify</span>
-            <input type="checkbox" />
           </div>
         </div>
 
-        <input type="file" webkitdirectory />
+        <!-- FILE UPLOAD -->
+        <div class="upload-section">
+          <p>Lägg till program från din dator</p>
+          <input type="file" />
+        </div>
 
-        <button id="startBtn">Start Session</button>
+        <button onclick="startSession()">Start Session</button>
       </div>
     </section>
 
-    <!-- SCREEN 2 -->
     <section id="screen2" class="screen">
       <div class="session-box">
         <p>Session Active</p>
@@ -55,7 +54,6 @@
       </div>
     </section>
 
-    <!-- SCREEN 3 -->
     <section id="screen3" class="screen">
       <div class="complete">
         <h1>Session Completed</h1>
