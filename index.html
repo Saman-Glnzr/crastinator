@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Anticrastinator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- SCREEN 1 -->
+    <section id="screen1" class="screen active">
+      <div class="panel">
+        <!-- TASK -->
+        <input id="taskInput" type="text" placeholder="Skapa ny uppgift..." />
+
+        <!-- TIME -->
+        <input id="startTimeInput" type="datetime-local" />
+        <input id="durationInput" type="number" value="30" />
+
+        <!-- MODE SWITCH -->
+        <div class="mode-switch">
+          <button onclick="setMode('text')">Text</button>
+          <button onclick="setMode('icons')">Ikoner</button>
+        </div>
+
+        <!-- PROGRAM LIST -->
+        <div id="programList" class="programs text-mode">
+          <label class="program-item">
+            <span>Steam</span>
+            <input type="checkbox" />
+          </label>
+
+          <label class="program-item">
+            <span>YouTube</span>
+            <input type="checkbox" />
+          </label>
+
+          <label class="program-item">
+            <span>Discord</span>
+            <input type="checkbox" />
+          </label>
+
+          <label class="program-item">
+            <span>Spotify</span>
+            <input type="checkbox" />
+          </label>
+        </div>
+
+        <!-- FOLDER -->
+        <div class="folder">
+          <input type="file" webkitdirectory />
+        </div>
+
+        <!-- START -->
+        <button id="startBtn">Start Session</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2 -->
+    <section id="screen2" class="screen">
+      <div class="session-widget">
+        <div class="session-title">Session Active</div>
+        <div id="timer">30:00</div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3 -->
+    <section id="screen3" class="screen">
+      <div class="complete">
+        <h2>Session Completed!</h2>
+        <button onclick="reset()">Start again</button>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

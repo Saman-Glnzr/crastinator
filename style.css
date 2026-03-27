@@ -1,0 +1,98 @@
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  margin: 0;
+}
+
+.screen {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+.panel {
+  width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border: 1px solid #444;
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #222;
+  border: 1px solid #555;
+  color: white;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  background: #222;
+  border: 1px solid #666;
+  color: white;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 10px;
+}
+
+/* PROGRAM LIST FIX */
+.programs {
+  margin-top: 10px;
+}
+
+.program-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  width: 100%;
+}
+
+.program-item span {
+  flex: 1;
+}
+
+.program-item input {
+  margin-left: 10px;
+  transform: scale(1.2);
+}
+
+/* ICON MODE */
+.programs.icons-mode .program-item {
+  display: inline-block;
+  border: 1px solid #555;
+  padding: 10px;
+  margin: 5px;
+  text-align: center;
+}
+
+/* SESSION BOX */
+.session-widget {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 20px;
+  border-left: 1px solid #555;
+  border-bottom: 1px solid #555;
+  background: #1a1a1a;
+}
+
+.session-title {
+  margin-bottom: 10px;
+}
+
+/* COMPLETE */
+.complete {
+  text-align: center;
+  margin-top: 200px;
+}
