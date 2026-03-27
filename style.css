@@ -1,94 +1,99 @@
 body {
-  font-family: Arial;
-  background: #111;
-  color: white;
   margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
 }
 
+/* Screens */
 .screen {
   display: none;
 }
 
-.active {
+.screen.active {
   display: block;
 }
 
+/* Panel */
 .panel {
-  width: 400px;
-  margin: 100px auto;
-  padding: 20px;
-  border: 1px solid #444;
+  width: 420px;
+  margin: 80px auto;
+  padding: 30px;
   background: #1a1a1a;
-  border-radius: 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
+/* Inputs */
 input {
-  width: 100%;
-  margin-bottom: 10px;
   padding: 10px;
-  background: #222;
-  border: 1px solid #555;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #111;
   color: white;
 }
 
+/* Buttons */
 button {
-  padding: 10px;
-  margin-top: 10px;
-  cursor: pointer;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #444;
   background: #222;
-  border: 1px solid #666;
   color: white;
+  cursor: pointer;
 }
 
+button:hover {
+  background: #333;
+}
+
+/* Mode buttons */
 .mode-switch {
   display: flex;
   gap: 10px;
 }
 
-/* PROGRAM LIST FIX */
+/* PROGRAM LIST */
 .programs {
-  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
+/* TEXT MODE */
 .program-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 6px 0;
-  width: 100%;
-}
-
-.program-item span {
-  flex: 1;
-}
-
-.program-item input {
-  margin-left: 10px;
-  transform: scale(1.2);
+  justify-content: space-between;
+  padding: 12px;
+  background: #111;
+  border-radius: 8px;
 }
 
 /* ICON MODE */
+.programs.icons-mode {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
 .programs.icons-mode .program-item {
-  display: inline-block;
-  border: 1px solid #555;
-  padding: 10px;
-  margin: 5px;
-  text-align: center;
+  width: 100px;
+  height: 100px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
 }
 
-/* SESSION BOX */
-.session-widget {
+/* SESSION */
+.session-box {
   position: fixed;
-  top: 0;
-  right: 0;
+  top: 20px;
+  right: 20px;
   padding: 20px;
-  border-left: 1px solid #555;
-  border-bottom: 1px solid #555;
   background: #1a1a1a;
-}
-
-.session-title {
-  margin-bottom: 10px;
+  border-radius: 10px;
 }
 
 /* COMPLETE */

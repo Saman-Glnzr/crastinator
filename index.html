@@ -9,64 +9,56 @@
     <!-- SCREEN 1 -->
     <section id="screen1" class="screen active">
       <div class="panel">
-        <!-- TASK -->
         <input id="taskInput" type="text" placeholder="Skapa ny uppgift..." />
-
-        <!-- TIME -->
         <input id="startTimeInput" type="datetime-local" />
         <input id="durationInput" type="number" value="30" />
 
-        <!-- MODE SWITCH -->
         <div class="mode-switch">
           <button onclick="setMode('text')">Text</button>
           <button onclick="setMode('icons')">Ikoner</button>
         </div>
 
-        <!-- PROGRAM LIST -->
-        <div id="programList" class="programs text-mode">
-          <label class="program-item">
+        <!-- PROGRAMS -->
+        <div id="programList" class="programs">
+          <div class="program-item">
             <span>Steam</span>
             <input type="checkbox" />
-          </label>
+          </div>
 
-          <label class="program-item">
+          <div class="program-item">
             <span>YouTube</span>
             <input type="checkbox" />
-          </label>
+          </div>
 
-          <label class="program-item">
+          <div class="program-item">
             <span>Discord</span>
             <input type="checkbox" />
-          </label>
+          </div>
 
-          <label class="program-item">
+          <div class="program-item">
             <span>Spotify</span>
             <input type="checkbox" />
-          </label>
+          </div>
         </div>
 
-        <!-- FOLDER -->
-        <div class="folder">
-          <input type="file" webkitdirectory />
-        </div>
+        <input type="file" webkitdirectory />
 
-        <!-- START -->
         <button id="startBtn">Start Session</button>
       </div>
     </section>
 
     <!-- SCREEN 2 -->
     <section id="screen2" class="screen">
-      <div class="session-widget">
-        <div class="session-title">Session Active</div>
-        <div id="timer">30:00</div>
+      <div class="session-box">
+        <p>Session Active</p>
+        <h1 id="timer">30:00</h1>
       </div>
     </section>
 
     <!-- SCREEN 3 -->
     <section id="screen3" class="screen">
       <div class="complete">
-        <h2>Session Completed!</h2>
+        <h1>Session Completed</h1>
         <button onclick="reset()">Start again</button>
       </div>
     </section>
